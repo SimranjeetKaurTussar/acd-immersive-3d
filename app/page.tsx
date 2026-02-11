@@ -92,7 +92,7 @@ export default function Home() {
   }, [reducedMotion]);
 
   const chapterSections = useMemo(
-    () => chapters.map((chapter) => <section key={chapter} className="h-screen" aria-label={chapter} />),
+    () => chapters.map((chapter) => <section key={chapter} className="" aria-label={chapter} />),
     [],
   );
 
