@@ -5,7 +5,8 @@ import { popIn, riseBlur, staggerContainer } from "@/lib/motion";
 
 type ChaptersOverlayProps = {
   chapters: string[];
-  activeIndex: number;
+  currentChapter: number;
+  progress: number;
 };
 
 const services = [
@@ -17,21 +18,25 @@ const services = [
   "Maintenance",
 ];
 
-export function ChaptersOverlay({ chapters, activeIndex }: ChaptersOverlayProps) {
+export function ChaptersOverlay({
+  chapters,
+  currentChapter,
+  progress,
+}: ChaptersOverlayProps) {
   return (
-    <div className="pointer-events-none fixed inset-0 z-20 flex items-center justify-center px-4">
+    <div className="pointer-events-none absolute inset-0 z-20 flex items-center justify-center px-4">
       <motion.div
-        key={activeIndex}
+        key={currentChapter}
         variants={staggerContainer}
         initial="hidden"
         animate="visible"
         className="noise glass w-full max-w-3xl rounded-3xl p-6 md:p-10"
       >
         <motion.p variants={riseBlur} className="text-xs uppercase tracking-[0.3em] text-cyan-200">
-          Chapter {activeIndex + 1}
+          Chapter {currentChapter + 1} / {chapters.length}
         </motion.p>
         <motion.h2 variants={riseBlur} className="mt-3 text-3xl font-semibold md:text-5xl">
-          {chapters[activeIndex]}
+          {chapters[currentChapter]}
         </motion.h2>
         <motion.p variants={riseBlur} className="mt-4 max-w-2xl text-sm text-slate-300 md:text-base">
           Process steps: Discover → Design → Build → Launch → Grow
@@ -48,6 +53,10 @@ export function ChaptersOverlay({ chapters, activeIndex }: ChaptersOverlayProps)
             </motion.div>
           ))}
         </motion.div>
+
+        <div className="mt-6 h-1 w-full overflow-hidden rounded-full bg-white/10">
+          <div className="h-full rounded-full bg-cyan-300/90" style={{ width: `${progress * 100}%` }} />
+        </div>
       </motion.div>
     </div>
   );
